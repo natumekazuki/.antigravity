@@ -22,6 +22,12 @@
 /docs/runbooks/*
 !/docs/runbooks/withmate-repository-glossary.md
 
+!/templates/
+/templates/*
+!/templates/adr.md
+!/templates/pull-request.md
+!/templates/review.md
+
 !/skills/
 /skills/*
 !/skills/audit-codex-work-quality/

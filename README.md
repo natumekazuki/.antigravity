@@ -2,7 +2,11 @@
 
 `.antigravity` は公開repositoryの名前であり、インストール先ではない。個人スコープで使うときは OS ユーザーhome直下の `~/.gemini/config/` に配置する。常時読み込む入口は [rules/working-agreements.md](rules/working-agreements.md) の一つとし、そこから条件に応じて `docs/` のガイドを読む。配置と起動条件は Antigravity 公式の [Rules](https://antigravity.google/docs/rules/) と [Customization discovery](https://antigravity.google/docs/customization-discovery/) に従う。
 
-Gitでは [許可リスト](.gitignore) にファイル単位で記載したREADME、無視規則、共通ルール、ガイド、Skillだけを管理する。実設定、機密、生成物、プロジェクト情報は追跡せず、追加時も対象ファイルを名指しでstageする。CLIも共通ルールを参照するが、[CLI固有の設定](https://antigravity.google/docs/cli/using/#settings)は別rootの `~/.gemini/antigravity-cli/` にあり、この配布では設定・追跡しない。Provider固有の選定・Nativeの運用はこの規約で決めない。
+Gitでは [許可リスト](.gitignore) にファイル単位で記載したREADME、無視規則、共通ルール、ガイド、記入例、Skillだけを管理する。実設定、機密、生成物、プロジェクト情報は追跡せず、追加時も対象ファイルを名指しでstageする。CLIも共通ルールを参照するが、[CLI固有の設定](https://antigravity.google/docs/cli/using/#settings)は別rootの `~/.gemini/antigravity-cli/` にあり、この配布では設定・追跡しない。Provider固有の選定・Nativeの運用はこの規約で決めない。
+
+個人スコープへの配置では `rules/`、`docs/`、`templates/` の相対配置を保つ。[ADR](templates/adr.md)、[レビュー記録](templates/review.md)、[PR本文](templates/pull-request.md)の記入例は、必要な部分だけ使う。
+
+コードコメントは[コードコメント規約](docs/guides/code-comments.md)に従い、コードだけでは読み取れない理由や制約があるときに書く。テストの追加・変更・削除は[テスト変更と保持の判断](docs/guides/test-changes.md)に従う。リリースでは[開発ガイド](docs/guides/development.md#リリースと完了公開の判断)に従い、Gitタグとリリースノートを揃える。
 
 ## Skills
 
@@ -22,7 +26,7 @@ natural-japaneseの同期元・版・権利表示は [NOTICE](skills/natural-jap
 
 natural-japaneseは公開前の `git diff --check` に合わせ、`references/doctypes/memo.md` と `scripts/{lint,outline,terms}.py` の余分な末尾空行だけを除いている。
 
-共通ルールとSkillの移植元: Codex共通運用ルール `18b8f74e016b1e99729b53a5782f33261278fc9a`。共通の判断基準とSkillの用途を維持し、配置と実行環境に必要な参照を調整している。ルールとSkillを読み込むために移植元のcheckoutは不要。
+共通ルールとSkillの移植元は [Codex共通運用ルールの `52a7aa38ec7b0414cfc91e1c79a0a28d02b654cb`](https://github.com/natumekazuki/.codex/tree/52a7aa38ec7b0414cfc91e1c79a0a28d02b654cb)。共通の判断基準とSkillの用途を維持し、配置と実行環境に必要な参照を調整している。ルールとSkillの読み込みに移植元のcheckoutは不要。
 
 ## MCP
 
