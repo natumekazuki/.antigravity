@@ -20,6 +20,8 @@ Gitでは [許可リスト](.gitignore) にファイル単位で記載したREAD
 
 natural-japaneseの同期元・版・権利表示は [NOTICE](skills/natural-japanese/NOTICE) と [LICENSE](skills/natural-japanese/LICENSE)、技術文書Skillの同梱資料は [出典とライセンス](skills/japanese-tech-writing-review/references/sources.md) を参照。natural-japaneseのNOTICEに記載された同期スクリプトはCodex側のもの。校正用の `calibrate.py` が参照する同期元の `corpus/` は同梱しない。いずれも通常の執筆・診断の実行依存ではない。
 
+natural-japaneseは公開前の `git diff --check` に合わせ、`references/doctypes/memo.md` と `scripts/{lint,outline,terms}.py` の余分な末尾空行だけを除いている。
+
 共通ルールとSkillの移植元: Codex共通運用ルール `18b8f74e016b1e99729b53a5782f33261278fc9a`。共通の判断基準とSkillの用途を維持し、配置と実行環境に必要な参照を調整している。ルールとSkillを読み込むために移植元のcheckoutは不要。
 
 ## MCP
