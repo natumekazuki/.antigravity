@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex作業品質監査"
+  short_description: "固定区間の作業品質を観点別履歴と因果構造まで監査"
+  default_prompt: "$audit-codex-work-qualityを使い、固定した開始・終了日時の既存監査履歴を観点別に確認してから、未分析のCodex作業と関連PRを監査してください。"
