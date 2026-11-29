@@ -21,6 +21,10 @@
 !/docs/runbooks/
 /docs/runbooks/*
 !/docs/runbooks/withmate-repository-glossary.md
+!/docs/releases/
+/docs/releases/*
+!/docs/releases/README.md
+!/docs/releases/v1.0.0.md
 
 !/templates/
 /templates/*
