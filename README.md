@@ -6,7 +6,7 @@ Gitでは [許可リスト](.gitignore) にファイル単位で記載したREAD
 
 個人スコープへの配置では `rules/`、`docs/`、`templates/` の相対配置を保つ。[ADR](templates/adr.md)、[レビュー記録](templates/review.md)、[PR本文](templates/pull-request.md)の記入例は、必要な部分だけ使う。
 
-コードコメントは[コードコメント規約](docs/guides/code-comments.md)に従い、コードだけでは読み取れない理由や制約があるときに書く。テストの追加・変更・削除は[テスト変更と保持の判断](docs/guides/test-changes.md)に従う。リリースでは[開発ガイド](docs/guides/development.md#リリースと完了公開の判断)に従い、Gitタグとリリースノートを揃える。
+コードコメントは[コードコメント規約](docs/guides/code-comments.md)に従い、コードだけでは読み取れない理由や制約があるときに書く。テストの追加・変更・削除は[テスト変更と保持の判断](docs/guides/test-changes.md)に従う。リリースでは[開発ガイド](docs/guides/development.md#リリースと完了公開の判断)に従い、Gitタグと[リリースノート](docs/releases/README.md)を揃える。
 
 ## Skills
 
