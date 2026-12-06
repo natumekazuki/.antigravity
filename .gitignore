@@ -14,10 +14,6 @@
 !/docs/guides/test-changes.md
 !/docs/guides/ui.md
 !/docs/guides/withmate.md
-!/docs/guides/withmate-collaboration.md
-!/docs/architecture/
-/docs/architecture/*
-!/docs/architecture/subagent-workspace.md
 !/docs/runbooks/
 /docs/runbooks/*
 !/docs/runbooks/withmate-repository-glossary.md
