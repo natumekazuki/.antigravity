@@ -1,33 +1,29 @@
-# .antigravity — Antigravity 共通常用ルール
+# Antigravity 個人設定（WithMate用）
 
-`.antigravity` は公開repositoryの名前であり、インストール先ではない。個人スコープで使うときは OS ユーザーhome直下の `~/.gemini/config/` に配置する。常時読み込む入口は [rules/working-agreements.md](rules/working-agreements.md) の一つとし、そこから条件に応じて `docs/` のガイドを読む。配置と起動条件は Antigravity 公式の [Rules](https://antigravity.google/docs/rules/) と [Customization discovery](https://antigravity.google/docs/customization-discovery/) に従う。
+`natumekazuki/.antigravity` は、WithMate から利用する Antigravity 向けの共通作業規約・用途別ガイド・テンプレート・Skill の配布元である。すべての作業は WithMate 上で行う前提とし、Antigravity 単体 CLI・アプリや組込みのサブエージェント・ワークフロー機能（`invoke_subagent`・`define_subagent`・`run_workflow`・`swarm`）は使用しない。常時読み込む入口は [rules/working-agreements.md](rules/working-agreements.md)。
 
-Gitでは [許可リスト](.gitignore) にファイル単位で記載したREADME、無視規則、共通ルール、ガイド、記入例、Skillだけを管理する。実設定、機密、生成物、プロジェクト情報は追跡せず、追加時も対象ファイルを名指しでstageする。CLIも共通ルールを参照するが、[CLI固有の設定](https://antigravity.google/docs/cli/using/#settings)は別rootの `~/.gemini/antigravity-cli/` にあり、この配布では設定・追跡しない。Provider固有の選定・Nativeの運用はこの規約で決めない。
+## 構成
 
-個人スコープへの配置では `rules/`、`docs/`、`templates/` の相対配置を保つ。[ADR](templates/adr.md)、[レビュー記録](templates/review.md)、[PR本文](templates/pull-request.md)の記入例は、必要な部分だけ使う。
-
-コードコメントは[コードコメント規約](docs/guides/code-comments.md)に従い、コードだけでは読み取れない理由や制約があるときに書く。テストの追加・変更・削除は[テスト変更と保持の判断](docs/guides/test-changes.md)に従う。リリースでは[開発ガイド](docs/guides/development.md#pr本文と統合リリース)に従い、Gitタグと[リリースノート](docs/releases/README.md)を揃える。
-
-## Skills
-
-個人スコープで使うときは、`skills/<name>/` をディレクトリごと `~/.gemini/config/skills/<name>/` に配置する。共通ルールとガイドを含め、配布元の相対配置を保つ。Antigravity App・CLIはこの場所から `SKILL.md` を検出し、`/<name>` で起動できる。公式の [Agent skills](https://antigravity.google/docs/skills) を参照。CLIで名前が重複する場合は、CLI専用のSkillディレクトリが優先される。
-
-| Skill | 用途・依存関係 |
+| 探したいもの | 場所 |
 | --- | --- |
-| [design-ui-information](skills/design-ui-information/SKILL.md) | UIの情報設計・実描画確認。[UI guide](docs/guides/ui.md) と製品側の規約を使う。 |
-| [natural-japanese](skills/natural-japanese/SKILL.md) | 一般文書の執筆・推敲・自然さ診断。補助スクリプトは `uv` とPython 3.10以上を利用する。依存パッケージは各スクリプトに宣言され、試験的な診断には別途モデルが必要。 |
-| [japanese-tech-writing-review](skills/japanese-tech-writing-review/SKILL.md) | 日本語技術文書の論証・構成・Markdown表記。追加CLIは不要。 |
-| [relaygraph](skills/relaygraph/SKILL.md) | RelayGraph採用済みrepositoryの関係・変更影響の調査と宣言の検証。既存の `relaygraph` CLIを利用する。 |
-| [audit-codex-work-quality](skills/audit-codex-work-quality/SKILL.md) | 固定期間のCodex作業の監査。Python 3.11以上、`sqlite3` CLI、対象のCodex sessionsとWithMate DBが必要。Antigravity自身の記録は監査対象外。 |
+| 作業中の判断・条件付き参照 | [共通入口](rules/working-agreements.md)、[用途別ガイド](docs/guides/) |
+| 専門手順 | [配布Skill](skills/) |
+| 記入例・履歴 | [記入例](templates/)、[リリースノート](docs/releases/README.md) |
 
-`agents/openai.yaml` は移植元のCodex用metadataとして保持する。Antigravityの起動制御には使わない。文章系2件と監査の明示依頼条件は各 `SKILL.md` に記載している。
+## 管理先とリリース境界
 
-natural-japaneseの同期元・版・権利表示は [NOTICE](skills/natural-japanese/NOTICE) と [LICENSE](skills/natural-japanese/LICENSE)、技術文書Skillの同梱資料は [出典とライセンス](skills/japanese-tech-writing-review/references/sources.md) を参照。natural-japaneseのNOTICEに記載された同期スクリプトはCodex側のもの。校正用の `calibrate.py` が参照する同期元の `corpus/` は同梱しない。いずれも通常の執筆・診断の実行依存ではない。
+- 課題・残件の管理先は [GitHub Issues](https://github.com/natumekazuki/.antigravity/issues)（外部書き込みは共通入口の承認範囲に従う）。統合先は `main`。
+- `vMAJOR.MINOR.PATCH` タグが指すコミットを配布版とし、維持対象は各タグのリリースノートで明示した契約と配布 Skill 名・配置入口とする。破壊的な契約変更は major、互換な変更は minor／patch を上げ、[一覧](docs/releases/README.md) と版別ノートおよび GitHub Release を揃える。
+- [`.gitignore`](.gitignore) はファイル単位の許可リスト方式とし、実設定・認証・生成物は追跡しない。変更時は `git ls-files -z | git check-ignore -z --no-index --stdin` で誤除外がないことを確認する。
 
-natural-japaneseは公開前の `git diff --check` に合わせ、`references/doctypes/memo.md` と `scripts/{lint,outline,terms}.py` の余分な末尾空行だけを除いている。
+## 4プロバイダーリポジトリの一致原則
 
-共通ルールとSkillの移植元は [Codex共通運用ルールの `52a7aa38ec7b0414cfc91e1c79a0a28d02b654cb`](https://github.com/natumekazuki/.codex/tree/52a7aa38ec7b0414cfc91e1c79a0a28d02b654cb)。共通の判断基準とSkillの用途を維持し、配置と実行環境に必要な参照を調整している。ルールとSkillの読み込みに移植元のcheckoutは不要。
+共通ルール・用途別ガイド・テンプレート・共通 Skill は `.codex` を正本とし、`.codex`・`.claude`・`opencode`・`.antigravity` の4リポジトリで**プロバイダー固有の差異（入口ファイル名・ホームパス・設定ファイル形式・Skill frontmatter の自動起動制御キー・hook 仕様）以外の全ドキュメントを完全一致**に保つ。認証・実設定・WithMate 供給の一時接続情報や managed Skill は同期しない。
 
-## MCP
+## WithMateでの配置と設定
 
-この配布には永続MCP設定を含めない。WithMate 7.1系がAntigravityのTurnに渡す管理Session・Glossary MCPは、ACP接続時に供給される。Turn限定の接続情報を `mcp_config.json` へ登録せず、managed `withmate-glossary` Skillも複製しない。接続確認は当該WithMate Sessionのtoolを使う。その他の永続MCPが必要な場合は、個人またはworkspaceスコープを選び、[AntigravityのMCP仕様](https://antigravity.google/docs/mcp) に従って配布とは別に設定する。
+配置先は OS ユーザーホーム直下の `~/.gemini/config/`（CLI 固有設定 `~/.gemini/antigravity-cli/` は本配布の対象外）。
+
+- `rules/working-agreements.md`、`docs/guides/`、`templates/`、`skills/` を同じ相対配置で揃える。
+- モデル・Depth の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する（`mcp_config.json` へ一時接続を永続登録しない）。Antigravity 組込みのサブエージェント機能は共通入口と [WithMate運用原則](docs/guides/withmate.md) に従い一切使わない。
+- 配布する Skill は [design-ui-information](skills/design-ui-information/)、[relaygraph](skills/relaygraph/)、[audit-codex-work-quality](skills/audit-codex-work-quality/)、および明示起動専用の [japanese-tech-writing-review](skills/japanese-tech-writing-review/)・[natural-japanese](skills/natural-japanese/)（権利表示は [NOTICE](skills/natural-japanese/NOTICE)・[LICENSE](skills/natural-japanese/LICENSE)）。`agents/openai.yaml` は正本（`.codex`）との一致を保つメタデータとして保持する。
