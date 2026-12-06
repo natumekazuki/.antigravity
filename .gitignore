@@ -14,9 +14,6 @@
 !/docs/guides/test-changes.md
 !/docs/guides/ui.md
 !/docs/guides/withmate.md
-!/docs/runbooks/
-/docs/runbooks/*
-!/docs/runbooks/withmate-repository-glossary.md
 !/docs/releases/
 /docs/releases/*
 !/docs/releases/README.md
