@@ -1,6 +1,6 @@
 # Antigravity 個人設定（WithMate用）
 
-`natumekazuki/.antigravity` は、WithMate から利用する Antigravity 向けの共通作業規約・用途別ガイド・テンプレート・Skill の配布元である。すべての作業は WithMate 上で行う前提とし、Antigravity 単体 CLI・アプリや組込みのサブエージェント・ワークフロー機能（`invoke_subagent`・`define_subagent`・`run_workflow`・`swarm`）は使用しない。常時読み込む入口は [rules/working-agreements.md](rules/working-agreements.md)。
+`natumekazuki/.antigravity` は、WithMate から利用する Antigravity 向けの共通作業規約・用途別ガイド・テンプレート・Skill の配布元である。すべての作業は WithMate 上で行う前提とし、Antigravity 単体 CLI・アプリや組込みのサブエージェント・ワークフロー・スケジュール機能（`invoke_subagent`・`define_subagent`・`run_workflow`・`swarm`・`schedule`）は使用しない。常時読み込む入口は [rules/working-agreements.md](rules/working-agreements.md)。
 
 ## 構成
 
@@ -25,5 +25,5 @@
 配置先は OS ユーザーホーム直下の `~/.gemini/config/`（CLI 固有設定 `~/.gemini/antigravity-cli/` は本配布の対象外）。
 
 - `rules/working-agreements.md`、`docs/guides/`、`templates/`、`skills/` を同じ相対配置で揃える。
-- モデル・Depth の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する（`mcp_config.json` へ一時接続を永続登録しない）。Antigravity 組込みのサブエージェント機能は共通入口と [WithMate運用原則](docs/guides/withmate.md) に従い一切使わない。
+- モデル・Depth の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する（`mcp_config.json` へ一時接続を永続登録しない）。Antigravity 組込みのサブエージェント・スケジュール機能は共通入口と [WithMate運用原則](docs/guides/withmate.md) に従い一切使わない。
 - 配布する Skill は [design-ui-information](skills/design-ui-information/)、[relaygraph](skills/relaygraph/)、[audit-codex-work-quality](skills/audit-codex-work-quality/)、および明示起動専用の [japanese-tech-writing-review](skills/japanese-tech-writing-review/)・[natural-japanese](skills/natural-japanese/)（権利表示は [NOTICE](skills/natural-japanese/NOTICE)・[LICENSE](skills/natural-japanese/LICENSE)）。`agents/openai.yaml` は正本（`.codex`）との一致を保つメタデータとして保持する。
