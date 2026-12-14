@@ -12,8 +12,11 @@
 
 ## 管理先とリリース境界
 
+他のプロジェクトでも参照する `rules/working-agreements.md` や用途別ガイドには、共通の作業規約だけを記載する。本リポジトリ固有の保守手順は、この README に置く。
+
 - 課題・残件の管理先は [GitHub Issues](https://github.com/natumekazuki/.antigravity/issues)（外部書き込みは共通入口の承認範囲に従う）。統合先は `main`。
 - `vMAJOR.MINOR.PATCH` タグが指すコミットを配布版とし、維持対象は各タグのリリースノートで明示した契約と配布 Skill 名・配置入口とする。破壊的な契約変更は major、互換な変更は minor／patch を上げ、[一覧](docs/releases/README.md) と版別ノートおよび GitHub Release を揃える。
+- WithMate の変更を共通規約に反映するときは、前回の確認版から対象版まで、途中のプレビューも含めて変更点を照合する。確認した WithMate の版の範囲と反映内容を、本リポジトリの版別リリースノートに記録する。
 - [`.gitignore`](.gitignore) はファイル単位の許可リスト方式とし、実設定・認証・生成物は追跡しない。変更時は `git ls-files -z | git check-ignore -z --no-index --stdin` で誤除外がないことを確認する。
 
 ## プロバイダー共通の規約と固有の設定
