@@ -32,7 +32,7 @@ Codex・Claude・OpenCode・Gemini で共通に使う作業規約・用途別ガ
 
 ## WithMateでの配置と設定
 
-配置先は OS ユーザーホーム直下の `~/.gemini/config/`（CLI 固有設定 `~/.gemini/antigravity-cli/` は本配布の対象外）。WithMate の運用手順は `v10.0.0-preview.1` の契約を前提とする。
+配置先は OS ユーザーホーム直下の `~/.gemini/config/`（CLI 固有設定 `~/.gemini/antigravity-cli/` は本配布の対象外）。WithMate の運用手順は `v10.0.0-preview.2` の契約を前提とする。
 
 - `rules/working-agreements.md`、`docs/guides/`、`templates/`、`skills/` を同じ相対配置で揃える。
 - モデル・Depth の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する（`mcp_config.json` へ一時接続を永続登録しない）。Antigravity 組込みのサブエージェント・スケジュール機能は共通入口と [WithMate運用原則](docs/guides/withmate.md) に従い一切使わない。
